@@ -1,0 +1,112 @@
+{
+  "name": "mcp-inspector-desktop",
+  "version": "1.0.0",
+  "license": "MIT",
+  "description": "原生简体中文、免登录、纯本地离线运行的跨平台 MCP 桌面调试器（支持手动点测 Tools/Resources/Prompts、四层底层报文抓包与本地/内网大模型 AI 试调）",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-inspector",
+    "electron",
+    "desktop",
+    "offline",
+    "ollama",
+    "sse",
+    "streamable-http",
+    "stdio"
+  ],
+  "author": "caimoumoude",
+  "homepage": "https://github.com/caimoumoude/mcp-inspector-desktop#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/caimoumoude/mcp-inspector-desktop.git"
+  },
+  "bugs": {
+    "url": "https://github.com/caimoumoude/mcp-inspector-desktop/issues"
+  },
+  "main": "dist-electron/electron/main.js",
+  "scripts": {
+    "dev": "concurrently -k \"vite\" \"wait-on http://127.0.0.1:5173 && tsc -p tsconfig.electron.json && electron .\"",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "build:renderer": "vite build",
+    "build": "npm run build:renderer && npm run build:electron",
+    "test": "vitest run",
+    "package:mac": "npm run build && electron-builder --mac dir --publish never",
+    "package:mac:dmg": "npm run build && electron-builder --mac dmg --publish never",
+    "package:mac:release": "npm run build && electron-builder --mac dmg --arm64 --x64 --publish never",
+    "package:win": "npm run build && electron-builder --win nsis portable --x64 --publish never"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.24.3",
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.4.1",
+    "concurrently": "^9.1.2",
+    "electron": "^35.2.0",
+    "electron-builder": "^26.0.12",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.2",
+    "vitest": "^3.1.2",
+    "wait-on": "^8.0.3"
+  },
+  "build": {
+    "appId": "com.caimoumoude.mcp-inspector-desktop",
+    "productName": "MCP 调试器",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.developer-tools",
+      "icon": "build/icon.icns",
+      "identity": null,
+      "target": [
+        {
+          "target": "dir",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ]
+    },
+    "dmg": {
+      "artifactName": "${name}-${version}-mac-${arch}.${ext}"
+    },
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "${name}-${version}-win-${arch}-setup.${ext}"
+    },
+    "portable": {
+      "artifactName": "${name}-${version}-win-${arch}-portable.${ext}"
+    }
+  }
+}
