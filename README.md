@@ -1,5 +1,7 @@
 # MCP 调试器（mcp-inspector-desktop）
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
+
 原生简体中文、完全免费免登录、纯本地离线运行的跨平台 **Model Context Protocol (MCP)** 桌面调试软件（支持 **macOS** 与 **Windows**），基于 Electron + React + TypeScript + 官方 `@modelcontextprotocol/sdk` 构建。
 
 将「手动点测 MCP 接口」、「底层四层协议报文抓包」与「本地/内网大模型 AI 试调」整合在同一个独立桌面窗口里——无需安装 Node.js、无需敲命令行、无任何外网云服务依赖，非常适合**本地开发与无公网的内网环境**直接开箱使用。
@@ -77,6 +79,6 @@ npm run package:mac:release # 同时生成 arm64 与 x64 双架构 DMG
 npm run package:win         # 生成 NSIS 安装包与 Portable 便携版 .exe
 ```
 
-## 开源协议
+## 许可证
 
-本项目基于 [MIT License](LICENSE) 开源。
+本项目采用 [MIT + NO CLAUDE License (`MITNC-1.0`)](LICENSE)（SPDX: `LicenseRef-MITNC-1.0`）发布。

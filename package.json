@@ -1,7 +1,7 @@
 {
   "name": "mcp-inspector-desktop",
   "version": "1.0.0",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "description": "原生简体中文、免登录、纯本地离线运行的跨平台 MCP 桌面调试器（支持手动点测 Tools/Resources/Prompts、四层底层报文抓包与本地/内网大模型 AI 试调）",
   "keywords": [
     "mcp",
